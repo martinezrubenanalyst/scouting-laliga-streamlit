@@ -3,7 +3,8 @@
 Aplicación web interactiva hecha con **Streamlit** para la tarea del Módulo 8 del Máster en Python Avanzado aplicado al Deporte. Cruza dos fuentes de datos reales de la temporada 2020/21 de LaLiga para analizar jugadores, equipos y partidos.
 
 - **Acceso:** usuario `admin` · contraseña `admin`
-- **App publicada:** _(enlace público de Streamlit Community Cloud)_
+- **App publicada:** https://scouting-laliga-ruben.streamlit.app
+- **Código:** https://github.com/martinezrubenanalyst/scouting-laliga-streamlit
 
 ## Qué hace la app
 
@@ -13,7 +14,7 @@ Aplicación web interactiva hecha con **Streamlit** para la tarea del Módulo 8 
 | Menú y navegación | Menú lateral propio (`common/menu.py`) con `st.navigation(position="hidden")` + `st.page_link` y tres páginas. Los filtros se guardan en `st.session_state` y `app.py` los reasigna en cada ejecución para que se mantengan al cambiar de página. |
 | Dos fuentes de datos por página | 🗄️ **SQLite** (`data/laliga.db`, estadísticas FBref de 582 jugadores) y 🌐 **API de StatsBomb Open Data** (partidos, eventos y alineaciones del FC Barcelona 2020/21). Los datos se muestran en tablas. |
 | Visualizaciones e interactividad | Gráficos Plotly interactivos y mapas de tiros con mplsoccer; filtros que se recuerdan entre páginas; botón **Imprimir** (con estilos `@media print` que ocultan menú y botones) y botón **Exportar a PDF** en cada página: un solo clic genera en ese momento un informe ReportLab con los filtros, tablas y gráficos que se ven. |
-| Caché y publicación | `st.cache_resource` para la conexión SQLite (solo lectura) y el registro de intentos; `st.cache_data` con TTL de 1 h (SQL) y 24 h (API), `max_entries` para controlar la memoria y descarga de partidos en paralelo (4 hilos). Despliegue en Streamlit Community Cloud. |
+| Caché y publicación | `st.cache_resource` para la conexión SQLite (solo lectura) y el registro de intentos; `st.cache_data` con TTL de 1 h (SQL) y 24 h (API), `max_entries` para controlar la memoria y descarga de partidos en paralelo (4 hilos). Publicada en Streamlit Community Cloud: https://scouting-laliga-ruben.streamlit.app |
 
 ### Páginas
 1. **Inicio · Resumen de la temporada**: cifras clave, máximos goleadores y goles frente a xG por equipo (SQLite); resultados y evolución de puntos del Barça (API).

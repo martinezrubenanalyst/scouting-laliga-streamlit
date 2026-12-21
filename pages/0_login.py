@@ -30,4 +30,4 @@ with centro:
     if st.session_state.get("destino"):
         st.info("Inicia sesión para ver la página que has pedido.")
     st.caption("🔒 La contraseña se comprueba contra un hash bcrypt guardado en .env / secrets; "
-               "nunca se almacena en claro. Al recargar la página (F5) la sesión se cierra por seguridad.")
+               "nunca se almacena en claro. La sesión dura 8 horas aunque recargues la página.")
