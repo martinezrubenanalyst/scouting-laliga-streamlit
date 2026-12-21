@@ -66,7 +66,7 @@ with tab_sql:
 with tab_api:
     etiqueta_fuente("raw.githubusercontent.com/statsbomb/open-data · events/ y lineups/", api=True)
     # ---------- Selección del jugador (dentro de su pestaña, para no perder la pestaña al cambiarlo) ----------
-    # Etiqueta «Jugador (Equipo)»: distingue a jugadores con el mismo nombre (p. ej. los dos Kubo)
+    # Etiqueta «Jugador (Equipo)»: distingue a quien sale dos veces por cambiar de equipo en invierno (p. ej. Kubo)
     etiquetas_jug = (jug["jugador"] + " (" + jug["equipo"] + ")").tolist()
     if st.session_state.get("f_jugador") not in etiquetas_jug:
         # Si el jugador guardado ya no cumple los filtros, asigno el primero (no basta con borrarlo:

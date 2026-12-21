@@ -126,7 +126,7 @@ def _en_paralelo(funcion, match_ids: tuple[int, ...]) -> pd.DataFrame:
 
 @st.cache_data(ttl=24 * 3600, show_spinner="Descargando varios partidos de la API en paralelo…", max_entries=4)
 def eventos_varios(match_ids: tuple[int, ...]) -> pd.DataFrame:
-    """Eventos de varios partidos descargados a la vez (4 hilos): en frío baja de ~19 s a unos pocos."""
+    """Eventos de varios partidos descargados a la vez (4 hilos): sin caché baja de ~20 s a menos de 10 s."""
     return _en_paralelo(_descargar_eventos, match_ids)
 
 
