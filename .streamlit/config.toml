@@ -1,0 +1,19 @@
+# Tema y configuración de la app (apartado 4.2.2 del temario)
+[theme]
+base = "light"
+primaryColor = "#0b3d91"
+backgroundColor = "#f7f9fc"
+secondaryBackgroundColor = "#eef3fb"
+textColor = "#1f2933"
+font = "sans serif"
+
+[client]
+showSidebarNavigation = false   # uso mi propio menú lateral
+toolbarMode = "viewer"          # oculto el botón «Deploy» y las opciones de desarrollador
+
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
