@@ -44,11 +44,14 @@ except pc.ErrorAPI as e:
     st.stop()
 tiros, lineups, comp = d["tiros"], d["alineaciones"], d["comparativa"]
 
-kpis([("Resultado", f"{p['goles_local']} - {p['goles_visitante']}"),
-      (f"xG {p['local']}", f"{d['xg_local']:.2f}".replace(".", ",")),
-      (f"xG {p['visitante']}", f"{d['xg_visitante']:.2f}".replace(".", ",")),
-      ("Estadio", p["estadio"] if pd.notna(p["estadio"]) else "No disponible"),
-      ("Árbitro", p["arbitro"] if pd.notna(p["arbitro"]) else "No disponible")])
+tarjetas = [("Resultado", f"{p['goles_local']} - {p['goles_visitante']}"),
+            (f"xG {p['local']}", f"{d['xg_local']:.2f}".replace(".", ",")),
+            (f"xG {p['visitante']}", f"{d['xg_visitante']:.2f}".replace(".", ","))]
+if pd.notna(p["estadio"]):
+    tarjetas.append(("Estadio", p["estadio"]))
+if pd.notna(p["arbitro"]):  # StatsBomb no trae el árbitro de algunos partidos: entonces no enseño la tarjeta
+    tarjetas.append(("Árbitro", p["arbitro"]))
+kpis(tarjetas)
 st.write("")
 
 

@@ -60,7 +60,8 @@ def partidos() -> pd.DataFrame:
         "visitante": df["away_team.away_team_name"],
         "goles_local": df["home_score"],
         "goles_visitante": df["away_score"],
-        "estadio": df.get("stadium.name"),
+        # StatsBomb usa el nombre actual de algunos estadios; pongo el que tenían en 2020/21
+        "estadio": df.get("stadium.name").replace({"Spotify Camp Nou": "Camp Nou"}),
         "arbitro": df.get("referee.name"),
     }).sort_values("fecha").reset_index(drop=True)
     barca_local = df["local"].eq("Barcelona")
